@@ -1,0 +1,46 @@
+name: SillyNick
+version: '${project.version}'
+main: com.silly.nick.SillyNickPlugin
+api-version: '1.21'
+softdepend: [TAB, PlaceholderAPI]
+description: Nicknames and skins that show in chat, the tab list and TAB name tags.
+commands:
+  nick:
+    description: Change your nickname
+    usage: /<command> <name|off> | /<command> <player> <name|off>
+    permission: sillynick.nick
+  skin:
+    description: Change your skin
+    usage: /<command> <player-name|off> | /<command> <player> <skin|off>
+    permission: sillynick.skin
+  realname:
+    description: Look up who is behind a nickname
+    usage: /<command> <nick>
+    permission: sillynick.realname
+  identity:
+    description: Become another identity (nick + skin + join/leave messages)
+    usage: /<command> <name|off>
+    permission: sillynick.identity
+  joinmsg:
+    description: Set your join message
+    usage: /<command> <text|none|off>
+    permission: sillynick.joinmsg
+  quitmsg:
+    description: Set your leave message
+    usage: /<command> <text|none|off>
+    permission: sillynick.joinmsg
+  sillynick:
+    description: Admin command
+    usage: /<command> reload
+    permission: sillynick.admin
+permissions:
+  sillynick.nick: { default: op }
+  sillynick.nick.color: { default: op }
+  sillynick.nick.others: { default: op }
+  sillynick.nick.bypass: { default: op, description: Ignore length/regex/blocked-word/name checks and cooldown }
+  sillynick.skin: { default: op }
+  sillynick.skin.others: { default: op }
+  sillynick.realname: { default: op }
+  sillynick.identity: { default: op }
+  sillynick.joinmsg: { default: op }
+  sillynick.admin: { default: op }
